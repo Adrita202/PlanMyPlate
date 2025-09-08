@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanMyPlate - Your Meal Planning Bestie 💫</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="hero-section">
+            <div class="hero-content">
+                <h1 class="main-title">🍽️ PlanMyPlate</h1>
+                <p class="subtitle">Your personal meal planning bestie that actually gets your budget and goals ✨</p>
+                <div class="tagline">
+                    <span class="highlight">No cap</span> - we'll find you meals that slap without breaking the bank 💸
+                </div>
+            </div>
+        </header>
+
+        <!-- User Input Form -->
+        <section class="input-section">
+            <div class="section-header">
+                <h2>Tell us about yourself 👀</h2>
+                <p>Quick vibe check - we need the deets to serve you the perfect meals</p>
+            </div>
+
+            <form id="userForm" class="user-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name 👋</label>
+                        <input type="text" id="name" placeholder="What should we call you?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age 📅</label>
+                        <input type="number" id="age" placeholder="How old are you?" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Weight (kg) ⚖️</label>
+                        <input type="number" id="weight" placeholder="Current weight" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Location 📍</label>
+                        <select id="state" required>
+                            <option value="">Where you at?</option>
+                            <option value="maharashtra">Maharashtra</option>
+                            <option value="chennai">Chennai (Tamil Nadu)</option>
+                            <option value="punjab">Punjab</option>
+                            <option value="west_bengal">West Bengal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>What's the goal? 🎯</label>
+                        <select id="healthGoal" required>
+                            <option value="">Pick your vibe</option>
+                            <option value="lose">Glow up season (lose weight) 🔥</option>
+                            <option value="maintain">Keep it steady (maintain) ✨</option>
+                            <option value="gain">Bulk szn (gain weight) 💪</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Food Preference 🥗</label>
+                        <select id="dietType" required>
+                            <option value="">Choose your style</option>
+                            <option value="vegetarian">Vegetarian 🌱</option>
+                            <option value="non_vegetarian">Non-Vegetarian 🍖</option>
+                            <option value="both">Both (I'm flexible) 🤷‍♀️</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Daily Budget 💰</label>
+                        <input type="number" id="budget" placeholder="₹ per day" required>
+                    </div>
+                    <div class="form-group">
+                        <!-- Empty space for better layout -->
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Favorite Foods 😍</label>
+                        <input type="text" id="favorites" placeholder="What do you love eating? (e.g., paneer, chicken, pasta)" />
+                        <small class="form-hint">Separate with commas - we'll try to include these!</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Allergic to / Dislike 🚫</label>
+                        <input type="text" id="dislikes" placeholder="What should we avoid? (e.g., nuts, dairy, fish)" />
+                        <small class="form-hint">We'll make sure to skip these completely</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="cta-button">
+                    <span>Get My Meals</span>
+                    <span class="button-emoji">🚀</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Meal Ideas Section -->
+        <section id="mealSection" class="meal-section hidden">
+            <div class="section-header">
+                <h2>Meal Ideas 🍴</h2>
+                <p>We picked these just for you - both options are fire 🔥</p>
+            </div>
+
+            <!-- Breakfast -->
+            <div class="meal-type-container">
+                <h3 class="meal-type-title">🌅 Breakfast Vibes</h3>
+                
+                <div class="meal-options">
+                    <!-- Option 1 - Basic -->
+                    <div class="meal-card basic">
+                        <div class="meal-header">
+                            <div class="option-tag">Option 1</div>
+                            <div class="price-tag">₹<span id="breakfast-basic-price">25</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="breakfast-basic-name">🥚 Boiled eggs and toast</h4>
+                            <p class="meal-summary" id="breakfast-basic-summary">Simple, protein-packed start to your day</p>
+                            <button class="info-btn" data-toggle-target="breakfast-basic">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="breakfast-basic-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>2 boiled eggs</li>
+                                        <li>2 slices whole wheat bread</li>
+                                        <li>1 tsp butter</li>
+                                        <li>Salt and pepper to taste</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 10 mins | <strong>Difficulty:</strong> Easy peasy 😎</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Option 2 - Premium -->
+                    <div class="meal-card premium">
+                        <div class="meal-header">
+                            <div class="option-tag premium-tag">Option 2</div>
+                            <div class="price-tag">₹<span id="breakfast-premium-price">45</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="breakfast-premium-name">🥞 Banana oat pancakes with honey</h4>
+                            <p class="meal-summary" id="breakfast-premium-summary">Elevated breakfast that hits different</p>
+                            <button class="info-btn" data-toggle-target="breakfast-premium">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="breakfast-premium-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>1 cup rolled oats</li>
+                                        <li>1 ripe banana</li>
+                                        <li>2 eggs</li>
+                                        <li>2 tbsp honey</li>
+                                        <li>1 tsp cinnamon</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 15 mins | <strong>Difficulty:</strong> Medium 👨‍🍳</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lunch -->
+            <div class="meal-type-container">
+                <h3 class="meal-type-title">☀️ Lunch Energy</h3>
+                
+                <div class="meal-options">
+                    <div class="meal-card basic">
+                        <div class="meal-header">
+                            <div class="option-tag">Option 1</div>
+                            <div class="price-tag">₹<span id="lunch-basic-price">60</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="lunch-basic-name">🍛 Dal rice with pickle</h4>
+                            <p class="meal-summary" id="lunch-basic-summary">Classic comfort food that never misses</p>
+                            <button class="info-btn" data-toggle-target="lunch-basic">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="lunch-basic-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>1 cup cooked rice</li>
+                                        <li>1 cup mixed dal</li>
+                                        <li>Pickle and papad</li>
+                                        <li>Basic spices</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 25 mins | <strong>Difficulty:</strong> Easy 😌</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-card premium">
+                        <div class="meal-header">
+                            <div class="option-tag premium-tag">Option 2</div>
+                            <div class="price-tag">₹<span id="lunch-premium-price">85</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="lunch-premium-name">🥗 Quinoa bowl with grilled chicken</h4>
+                            <p class="meal-summary" id="lunch-premium-summary">Protein-packed power meal for the win</p>
+                            <button class="info-btn" data-toggle-target="lunch-premium">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="lunch-premium-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>1 cup cooked quinoa</li>
+                                        <li>100g grilled chicken</li>
+                                        <li>Mixed vegetables</li>
+                                        <li>Olive oil dressing</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 30 mins | <strong>Difficulty:</strong> Medium 💪</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dinner -->
+            <div class="meal-type-container">
+                <h3 class="meal-type-title">🌙 Dinner Feels</h3>
+                
+                <div class="meal-options">
+                    <div class="meal-card basic">
+                        <div class="meal-header">
+                            <div class="option-tag">Option 1</div>
+                            <div class="price-tag">₹<span id="dinner-basic-price">70</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="dinner-basic-name">🫓 Roti with mixed vegetables</h4>
+                            <p class="meal-summary" id="dinner-basic-summary">Light dinner that keeps you satisfied</p>
+                            <button class="info-btn" data-toggle-target="dinner-basic">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="dinner-basic-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>3 wheat rotis</li>
+                                        <li>Mixed vegetable curry</li>
+                                        <li>Small bowl of curd</li>
+                                        <li>Basic spices</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 30 mins | <strong>Difficulty:</strong> Easy 🍃</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-card premium">
+                        <div class="meal-header">
+                            <div class="option-tag premium-tag">Option 2</div>
+                            <div class="price-tag">₹<span id="dinner-premium-price">95</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="dinner-premium-name">🍲 Paneer tikka with brown rice</h4>
+                            <p class="meal-summary" id="dinner-premium-summary">Restaurant vibes at home</p>
+                            <button class="info-btn" data-toggle-target="dinner-premium">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="dinner-premium-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>200g paneer tikka</li>
+                                        <li>1 cup brown rice</li>
+                                        <li>Mixed salad</li>
+                                        <li>Mint chutney</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 35 mins | <strong>Difficulty:</strong> Medium 🔥</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snacks -->
+            <div class="meal-type-container">
+                <h3 class="meal-type-title">🍿 Snacks Time</h3>
+                
+                <div class="meal-options">
+                    <div class="meal-card basic">
+                        <div class="meal-header">
+                            <div class="option-tag">Option 1</div>
+                            <div class="price-tag">₹<span id="snacks-basic-price">30</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="snacks-basic-name">🍪 Tea with biscuits</h4>
+                            <p class="meal-summary" id="snacks-basic-summary">Perfect evening companion</p>
+                            <button class="info-btn" data-toggle-target="snacks-basic">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="snacks-basic-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>1 cup masala chai</li>
+                                        <li>3-4 digestive biscuits</li>
+                                        <li>Optional: handful of roasted peanuts</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 5 mins | <strong>Difficulty:</strong> Super easy 😊</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-card premium">
+                        <div class="meal-header">
+                            <div class="option-tag premium-tag">Option 2</div>
+                            <div class="price-tag">₹<span id="snacks-premium-price">60</span></div>
+                        </div>
+                        <div class="meal-content">
+                            <h4 class="meal-name" id="snacks-premium-name">🧁 Fruit bowl with nuts</h4>
+                            <p class="meal-summary" id="snacks-premium-summary">Healthy and refreshing treat</p>
+                            <button class="info-btn" data-toggle-target="snacks-premium">
+                                <span>More Info</span>
+                                <span class="arrow">↓</span>
+                            </button>
+                            <div class="meal-description hidden" id="snacks-premium-desc">
+                                <div class="recipe-content">
+                                    <h5>Recipe 📝</h5>
+                                    <ul>
+                                        <li>Mixed seasonal fruits (apple, banana, orange)</li>
+                                        <li>Handful of mixed nuts (almonds, walnuts)</li>
+                                        <li>1 glass fresh lime water</li>
+                                        <li>Optional: honey drizzle</li>
+                                    </ul>
+                                    <p><strong>Prep time:</strong> 10 mins | <strong>Difficulty:</strong> Easy 🌱</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calories Breakdown -->
+            <div class="nutrition-section">
+                <h3 class="nutrition-title">📊 Your Daily Nutrition Breakdown</h3>
+                <div class="nutrition-grid">
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">🔥</div>
+                        <div class="nutrition-info">
+                            <span class="nutrition-value" id="total-calories">1,850</span>
+                            <span class="nutrition-label">Calories</span>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">💪</div>
+                        <div class="nutrition-info">
+                            <span class="nutrition-value" id="total-protein">85g</span>
+                            <span class="nutrition-label">Protein</span>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">🌾</div>
+                        <div class="nutrition-info">
+                            <span class="nutrition-value" id="total-carbs">220g</span>
+                            <span class="nutrition-label">Carbs</span>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">🥑</div>
+                        <div class="nutrition-info">
+                            <span class="nutrition-value" id="total-fats">65g</span>
+                            <span class="nutrition-label">Fats</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="nutrition-note">These numbers are perfectly balanced for your goals ✨</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-section">
+                <button class="action-btn primary" id="btn-download-pdf">
+                    <span>📄 Download PDF</span>
+                </button>
+                <button class="action-btn secondary" id="btn-email-plan">
+                    <span>📧 Email Me This</span>
+                </button>
+                <button class="action-btn tertiary" id="btn-generate-new">
+                    <span>🔄 Try Different Meals</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

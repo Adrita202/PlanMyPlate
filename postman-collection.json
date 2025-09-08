@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "PlanMyPlate API",
+    "description": "Complete API endpoints for PlanMyPlate meal planning application",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"age\": 25,\n  \"weight\": 70,\n  \"state\": \"maharashtra\",\n  \"healthGoal\": \"maintain\",\n  \"budget\": 200,\n  \"favorites\": \"paneer, chicken, rice\",\n  \"dislikes\": \"mushroom, bitter gourd\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated\",\n  \"age\": 26,\n  \"weight\": 72,\n  \"budget\": 250,\n  \"favorites\": \"paneer, fish, quinoa\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meals",
+      "item": [
+        {
+          "name": "Get All Meals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/meals",
+              "host": ["{{baseUrl}}"],
+              "path": ["meals"]
+            }
+          }
+        },
+        {
+          "name": "Get Meals with Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/meals?mealType=breakfast&cuisineType=maharashtrian&tier=basic&limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["meals"],
+              "query": [
+                {
+                  "key": "mealType",
+                  "value": "breakfast"
+                },
+                {
+                  "key": "cuisineType",
+                  "value": "maharashtrian"
+                },
+                {
+                  "key": "tier",
+                  "value": "basic"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Meal by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/meals/:mealId",
+              "host": ["{{baseUrl}}"],
+              "path": ["meals", ":mealId"],
+              "variable": [
+                {
+                  "key": "mealId",
+                  "value": "MEAL_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Meal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vada Pav\",\n  \"description\": \"Mumbai's iconic street food\",\n  \"mealType\": \"breakfast\",\n  \"cuisineType\": \"maharashtrian\",\n  \"tier\": \"basic\",\n  \"ingredients\": [\n    {\"name\": \"potato\", \"quantity\": \"3 medium\", \"category\": \"vegetable\"},\n    {\"name\": \"bread\", \"quantity\": \"4 pieces\", \"category\": \"grain\"}\n  ],\n  \"instructions\": [\n    {\"step\": 1, \"description\": \"Boil and mash potatoes\", \"duration\": \"10 minutes\"},\n    {\"step\": 2, \"description\": \"Make vada and fry\", \"duration\": \"15 minutes\"}\n  ],\n  \"nutrition\": {\n    \"calories\": 350,\n    \"protein\": 8,\n    \"carbs\": 45,\n    \"fat\": 12\n  },\n  \"estimatedCost\": {\"min\": 15, \"max\": 25, \"currency\": \"INR\"},\n  \"prepTime\": 20,\n  \"cookTime\": 15,\n  \"availableStates\": [\"maharashtra\"],\n  \"dietaryTags\": [\"vegetarian\"],\n  \"ageGroups\": [\"teens\", \"adults\"],\n  \"healthGoals\": [\"maintain\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/meals",
+              "host": ["{{baseUrl}}"],
+              "path": ["meals"]
+            }
+          }
+        },
+        {
+          "name": "Get Meal Suggestions for User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/meals/suggestions/:userId?mealType=breakfast",
+              "host": ["{{baseUrl}}"],
+              "path": ["meals", "suggestions", ":userId"],
+              "query": [
+                {
+                  "key": "mealType",
+                  "value": "breakfast"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Generate Meal Plan (Frontend Form)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"age\": 24,\n  \"weight\": 58,\n  \"state\": \"tamil nadu\",\n  \"healthGoal\": \"lose\",\n  \"budget\": 180,\n  \"favorites\": \"idli, dosa, sambar, coconut\",\n  \"dislikes\": \"onion, garlic, mushroom\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/meals/generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["meals", "generate"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
